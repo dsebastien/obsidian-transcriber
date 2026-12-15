@@ -1,4 +1,17 @@
-@import 'tailwindcss';
+/* Tailwind's theme and utilities only, never `@import 'tailwindcss'`.
+
+   Obsidian loads this file into the whole app. The full import ships Preflight,
+   Tailwind's global reset, which removes the list markers from the PDF export
+   of every note.
+
+   `source(none)` stops Tailwind from scanning the repository. A scan emits every
+   utility name it finds, such as `.table` or `.hidden`, as an app-wide rule. So a
+   utility class on an element in TypeScript does nothing here: give the element a
+   plugin-prefixed class and use `@apply` below.
+
+   `theme(inline reference)` keeps Tailwind's variables out of `:root`. */
+@import 'tailwindcss/theme.css' layer(theme) theme(inline reference);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
 
 /* The transcription prompt used to carry `w-full`; a declarative textarea
    control cannot set a class, so the width is restored through the group's
@@ -139,4 +152,9 @@
 
 .image-transcriber-whats-new-body .image-transcriber-whats-new-links .setting-item-description {
     @apply pr-3;
+}
+
+/* Note under a model name in the model pickers */
+.transcriber-suggestion-note {
+    @apply opacity-60;
 }

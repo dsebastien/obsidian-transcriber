@@ -28,7 +28,7 @@ class ModelSuggestModal extends SuggestModal<string> {
         const isRecommended = (RECOMMENDED_MODELS as readonly string[]).includes(model)
         el.createDiv({ text: model })
         if (isRecommended) {
-            el.createEl('small', { text: 'Recommended', cls: 'opacity-60' })
+            el.createEl('small', { text: 'Recommended', cls: 'transcriber-suggestion-note' })
         }
     }
 

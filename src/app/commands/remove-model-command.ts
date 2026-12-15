@@ -27,7 +27,7 @@ class RemoveModelSuggestModal extends SuggestModal<string> {
     renderSuggestion(model: string, el: HTMLElement): void {
         el.createDiv({ text: model })
         if (model === this.currentModel) {
-            el.createEl('small', { text: 'Currently selected', cls: 'opacity-60' })
+            el.createEl('small', { text: 'Currently selected', cls: 'transcriber-suggestion-note' })
         }
     }
 
