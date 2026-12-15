@@ -1,5 +1,11 @@
 # Release Notes
 
+## 2.2.1 (2026-12-15)
+
+### Fixed
+
+- Lists keep their bullets when you export a note to PDF. The plugin's styles reset some of Obsidian's own styles. Now they apply only to the plugin itself.
+
 ## 2.2.0 (2026-11-17)
 
 You can now choose where the text of a transcription goes. The new settings are in Settings, Transcriber, under **Transcription settings**. They are all empty or off by default, so nothing changes until you set one. Thanks to bobhalford for the request.
